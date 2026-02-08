@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Bài tập TK5 - Accordion Đơn Giản</title>
+    <style>
+        /* 1. Thiết kế giao diện */
+        .accordion-item {
+            border: 1px solid #ddd;
+            margin-bottom: 5px;
+            border-radius: 4px;
+            overflow: hidden;
+            width: 400px;
+        }
+
+        /* 2. Style tiêu đề (Nút bấm) */
+        .accordion-header {
+            background-color: #f1f1f1;
+            color: #444;
+            cursor: pointer;
+            padding: 15px;
+            width: 100%;
+            text-align: left;
+            border: none;
+            outline: none;
+            font-size: 16px;
+            font-weight: bold;
+            transition: 0.4s;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .accordion-header:hover { background-color: #ccc; }
+
+        /* Biểu tượng dấu cộng/trừ */
+        .accordion-header::after {
+            content: '\002B'; /* Dấu + */
+            font-weight: bold;
+        }
+
+        .active::after { content: "\2212"; /* Dấu - */ }
+
+        /* 3. Style nội dung ẩn (Quan trọng cho hiệu ứng trượt) */
+        .accordion-content {
+            background-color: white;
+            max-height: 0; /* Mặc định ẩn bằng cách thu chiều cao về 0 */
+            overflow: hidden; /* Cắt phần nội dung thừa */
+            transition: max-height 0.3s ease-out; /* Hiệu ứng trượt mượt */
+        }
+
+        .content-text {
+            padding: 15px;
+            border-top: 1px solid #ddd;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Bài Tập TK5: Accordion</h2>
+
+    <div class="accordion-item">
+        <button class="accordion-header">Tiêu đề Accordion 1</button>
+        <div class="accordion-content">
+            <div class="content-text">
+                Đây là nội dung của phần đầu tiên. Bạn có thể chèn văn bản, hình ảnh hoặc bất cứ thứ gì ở đây. Hiệu ứng trượt được tạo ra bởi CSS transition.
+            </div>
+        </div>
+    </div>
+
+    <div class="accordion-item">
+        <button class="accordion-header">Tiêu đề Accordion 2</button>
+        <div class="accordion-content">
+            <div class="content-text">
+                Nội dung thứ hai xuất hiện mượt mà khi bạn nhấn vào tiêu đề phía trên. Sử dụng <code>classList.toggle()</code> để thêm hoặc xóa class active.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Lấy tất cả các nút tiêu đề
+        const headers = document.querySelectorAll(".accordion-header");
+
+        headers.forEach(header => {
+            header.addEventListener("click", function() {
+                // 1. Toggle class 'active' để đổi dấu + thành -
+                this.classList.toggle("active");
+
+                // 2. Lấy phần tử nội dung kế tiếp của nút này
+                const content = this.nextElementSibling;
+
+                // 3. Kiểm tra và thay đổi max-height để tạo hiệu ứng trượt
+                if (content.style.maxHeight) {
+                    // Nếu đang mở thì đóng lại
+                    content.style.maxHeight = null;
+                } else {
+                    // Nếu đang đóng thì đặt chiều cao bằng chiều cao thực tế của nội dung
+                    content.style.maxHeight = content.scrollHeight + "px";
+                }
+            });
+        });
+
+        /* Logic tư duy: 
+           - CSS đặt max-height: 0 để ẩn. 
+           - JS tính toán scrollHeight (chiều cao thực của nội dung) và gán vào max-height.
+           - Transition đảm nhận việc diễn hoạt sự thay đổi đó.
+        */
+    </script>
+
+</body>
+</html>

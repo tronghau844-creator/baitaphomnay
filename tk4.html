@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập TK4 - Tab View</title>
+    <style>
+        /* 1. CSS cho giao diện */
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        /* Khung chứa các nút Tab */
+        .tab {
+            overflow: hidden;
+            border: 1px solid #ccc;
+            background-color: #f1f1f1;
+            border-radius: 5px 5px 0 0;
+        }
+
+        /* Style cho các nút bấm */
+        .tab button {
+            background-color: inherit;
+            float: left;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            padding: 14px 16px;
+            transition: 0.3s;
+            font-size: 17px;
+        }
+
+        /* Hiệu ứng khi di chuột vào nút */
+        .tab button:hover {
+            background-color: #ddd;
+        }
+
+        /* Style cho nút đang được chọn (Active) */
+        .tab button.active {
+            background-color: #4CAF50; /* Màu xanh */
+            color: white;
+        }
+
+        /* Nội dung của Tab */
+        .tab-content {
+            display: none; /* Mặc định ẩn tất cả */
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-top: none;
+            border-radius: 0 0 5px 5px;
+            animation: fadeEffect 0.5s; /* Hiệu ứng hiện dần */
+        }
+
+        /* Hiệu ứng chuyển động mờ dần */
+        @keyframes fadeEffect {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Bài Tập TK4: Tab View</h2>
+    <p>Nhấn vào các nút bên dưới để chuyển nội dung:</p>
+
+    <div class="tab">
+        <button class="tablinks" onclick="openTab(event, 'Tab1')" id="defaultOpen">HTML</button>
+        <button class="tablinks" onclick="openTab(event, 'Tab2')">CSS</button>
+        <button class="tablinks" onclick="openTab(event, 'Tab3')">JavaScript</button>
+    </div>
+
+    <div id="Tab1" class="tab-content">
+        <h3>HTML là gì?</h3>
+        <p>HTML là ngôn ngữ đánh dấu siêu văn bản, khung xương của trang web.</p>
+    </div>
+
+    <div id="Tab2" class="tab-content">
+        <h3>CSS là gì?</h3>
+        <p>CSS giúp trang trí, định dạng màu sắc và bố cục cho trang web đẹp hơn.</p>
+    </div>
+
+    <div id="Tab3" class="tab-content">
+        <h3>JavaScript là gì?</h3>
+        <p>JavaScript là ngôn ngữ lập trình giúp trang web tương tác và xử lý logic.</p>
+    </div>
+
+    <script>
+        function openTab(evt, tabName) {
+            // Bước 1: Khai báo biến
+            var i, tabcontent, tablinks;
+
+            // Bước 2: Ẩn tất cả các
